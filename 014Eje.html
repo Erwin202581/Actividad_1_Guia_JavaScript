@@ -1,0 +1,54 @@
+// Ejercicio 14: Validación de Formularios
+
+<form id="formularioRegistro">
+    <input type="text" id="nombre" placeholder="Nombre completo" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Contraseña" required>
+    <button type="submit">Registrarse</button>
+    <div id="errores"></div>
+</form>
+
+<script>
+    document.getElementById("formularioRegistro").addEventListener("submit", function(e) {
+        // Previene el envío del formulario por defecto
+        e.preventDefault();
+
+        // Obtención y limpieza de valores
+        let nombre = document.getElementById("nombre").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let password = document.getElementById("password").value;
+        let errores = [];
+
+        // --- VALIDACIONES ---
+
+        // Validar nombre
+        if (nombre.length < 2) {
+            errores.push("El nombre debe tener al menos 2 caracteres");
+        }
+
+        // Validar email
+        // Esta es una validación básica, para ser más robusto se necesitaría una expresión regular.
+        if (!email.includes("@")) {
+            errores.push("Email inválido");
+        }
+
+        // Validar contraseña
+        if (password.length < 6) {
+            errores.push("La contraseña debe tener al menos 6 caracteres");
+        }
+
+        // --- MANEJO DE RESULTADOS ---
+
+        // Mostrar errores o éxito
+        let divErrores = document.getElementById("errores");
+        
+        if (errores.length > 0) {
+            // Muestra los errores en rojo, separados por salto de línea
+            divErrores.innerHTML = "<p style='color:red'>" + errores.join("<br>") + "</p>";
+        } else {
+            // Muestra mensaje de éxito en verde
+            divErrores.innerHTML = "<p style='color:green'>¡Registro exitoso!</p>";
+            // Aquí se podría agregar la lógica para enviar los datos al servidor (ej. fetch)
+        }
+    });
+</script>
